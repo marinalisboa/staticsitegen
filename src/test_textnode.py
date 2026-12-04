@@ -9,7 +9,7 @@ class TestTextNode(unittest.TestCase):
 
     def test_not_eq(self):
         node = TextNode("This is a text node", TextType.BOLD)
-        node2 = TextNode("This is a text node", TextType.PLAIN_TEXT)
+        node2 = TextNode("This is a text node", TextType.PLAIN)
         self.assertNotEqual(node, node2)
 
 

@@ -1,7 +1,7 @@
 from enum import Enum
 
 class TextType(Enum):
-    PLAIN_TEXT = "plain_text"
+    PLAIN = "plain_text"
     BOLD = "bold_text"
     ITALIC = "italic_text"
     CODE = "code_text"
