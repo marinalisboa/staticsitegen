@@ -1,5 +1,5 @@
 import unittest
-from htmlnode import HTMLNode
+from htmlnode import HTMLNode, LeafNode
 
 class TestHTMLNode(unittest.TestCase):
     def test_props_to_html_none(self):
@@ -19,5 +19,21 @@ class TestHTMLNode(unittest.TestCase):
         node2 = HTMLNode("p", "This is an HTML node", None, {"href": "https://www.google.com", "target": "_blank"})
         correct_repr =f"HTMLNode(tag: p, value: This is an HTML node, children: None, props: {{'href': 'https://www.google.com', 'target': '_blank'}})"
         self.assertEqual(correct_repr, repr(node2))
+
+    def test_leaf_to_html_p(self):
+        node = LeafNode("p", "Hello, world!")
+        self.assertEqual(node.to_html(), "<p>Hello, world!</p>")
+
+    def test_leaf_to_html_a(self):
+        node = LeafNode("a", "This is a link", {"href": "https://www.bootdev.com", "target": "_blank"})
+        correct_html = f'<a href="https://www.bootdev.com" target="_blank">This is a link</a>'
+
+    def test_leaf_to_html_no_tag(self):
+        node = LeafNode(None, "Hello, world!")
+        self.assertEqual(node.to_html(), "Hello, world!")
+
+    def test_leaf_repr(self):
+        node = LeafNode("a", "This is a link", {"href": "https://www.bootdev.com"})
+        correct_repr = f"LeafNode(tag: a, value: This is a link, props: {{'href: 'https://www.bootdev.com'}})"
 
 
