@@ -1,5 +1,5 @@
-class HTMLNode():
-    def __init__(self, tag: str | None = None, 
+class HTMLNode:
+    def __init__(self, tag: str | None = None,
                        value: str | None = None,
                        children: list["HTMLNode"] | None = None,
                        props: dict[str, str] | None = None):
@@ -9,7 +9,7 @@ class HTMLNode():
         self.props = props
 
     def to_html(self):
-        raise NotImplementedError
+        raise NotImplementedError("to_html method not implemented")
 
     def props_to_html(self):
         props_str = ""
@@ -20,4 +20,4 @@ class HTMLNode():
         return props_str
 
     def __repr__(self):
-        return f"HTMLNode(tag: {tag}, value: {value}, children: {children}, props: {props})"
+        return f"HTMLNode(tag: {self.tag}, value: {self.value}, children: {self.children}, props: {self.props})"
