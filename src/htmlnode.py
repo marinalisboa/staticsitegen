@@ -11,7 +11,7 @@ class HTMLNode:
     def to_html(self):
         raise NotImplementedError("to_html method not implemented")
 
-    def props_to_html(self):
+    def props_to_html(self) -> str:
         props_str = ""
         if not self.props:
             return props_str
@@ -19,7 +19,7 @@ class HTMLNode:
             props_str += f' {key}="{self.props[key]}"'
         return props_str
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"HTMLNode(tag: {self.tag}, value: {self.value}, children: {self.children}, props: {self.props})"
 
 
@@ -34,7 +34,7 @@ class LeafNode(HTMLNode):
             return self.value
         return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"LeafNode(tag: {self.tag}, value: {self.value}, props: {self.props})"
 
 
@@ -42,7 +42,7 @@ class ParentNode(HTMLNode):
     def __init__(self, tag: str, children: list["HTMLNode"], props: dict[str, str] | None = None):
         super().__init__(tag, None, children, props)
 
-    def to_html(self):
+    def to_html(self) -> str:
         if not self.tag:
             raise ValueError("parent node has no tag")
         if not self.children:
