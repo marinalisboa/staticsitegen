@@ -2,10 +2,10 @@ from enum import Enum
 from htmlnode import LeafNode
 
 class TextType(Enum):
-    PLAIN = "plain_text"
-    BOLD = "bold_text"
-    ITALIC = "italic_text"
-    CODE = "code_text"
+    TEXT = "text"
+    BOLD = "bold"
+    ITALIC = "italic"
+    CODE = "code"
     LINK = "link"
     IMAGE = "image"
 
@@ -28,7 +28,7 @@ class TextNode:
 
 def text_node_to_html_node(text_node: TextNode) -> LeafNode:
     match text_node.text_type:
-        case TextType.PLAIN:
+        case TextType.TEXT:
             return LeafNode(None, text_node.text)
         case TextType.BOLD:
             return LeafNode("b", text_node.text)

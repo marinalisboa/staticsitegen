@@ -9,7 +9,7 @@ class TestTextNode(unittest.TestCase):
 
     def test_not_eq_type(self):
         node = TextNode("This is a text node", TextType.BOLD)
-        node2 = TextNode("This is a text node", TextType.PLAIN)
+        node2 = TextNode("This is a text node", TextType.TEXT)
         self.assertNotEqual(node, node2)
 
     def test_not_eq_text(self):
@@ -18,8 +18,8 @@ class TestTextNode(unittest.TestCase):
         self.assertNotEqual(node, node2)
 
     def test_eq_url(self):
-        node = TextNode("This is a text node", TextType.PLAIN, "http://www.example.com")
-        node2 = TextNode("This is a text node", TextType.PLAIN, "http://www.example.com")
+        node = TextNode("This is a text node", TextType.TEXT, "http://www.example.com")
+        node2 = TextNode("This is a text node", TextType.TEXT, "http://www.example.com")
         self.assertEqual(node, node2)
 
     def test_not_eq_url(self):
@@ -29,11 +29,11 @@ class TestTextNode(unittest.TestCase):
 
     def test_repr(self):
         node = TextNode("This is a text node", TextType.ITALIC, "http://www.example.com")
-        self.assertEqual("TextNode(This is a text node, italic_text, http://www.example.com)", repr(node))
+        self.assertEqual("TextNode(This is a text node, italic, http://www.example.com)", repr(node))
 
     
     def test_plain_text(self):
-        node = TextNode("This is a text node", TextType.PLAIN)
+        node = TextNode("This is a text node", TextType.TEXT)
         html_node = text_node_to_html_node(node)
         self.assertEqual(html_node.tag, None)
         self.assertEqual(html_node.value, "This is a text node")
