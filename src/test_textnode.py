@@ -31,7 +31,8 @@ class TestTextNode(unittest.TestCase):
         node = TextNode("This is a text node", TextType.ITALIC, "http://www.example.com")
         self.assertEqual("TextNode(This is a text node, italic, http://www.example.com)", repr(node))
 
-    
+
+class TestTextNodeToHTMLNode(unittest.TestCase):
     def test_plain_text(self):
         node = TextNode("This is a text node", TextType.TEXT)
         html_node = text_node_to_html_node(node)
