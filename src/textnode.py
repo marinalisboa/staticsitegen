@@ -42,3 +42,24 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
             return LeafNode("img", "", {"src": text_node.url, "alt": text_node.text})
         case _:
             raise Exception("unknown text type")
+
+def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
+    new_nodes = []
+    for node in old_nodes:
+        if node.text_type == TextType.TEXT:
+            counter = 0
+            for char in node.text:
+                if char == delimiter:
+                    counter += 1
+            if counter % 2 != 0:
+                raise Exception("Invalid Markdown syntax. Closing delimiter is missing.")
+            split_nodes = node.text.split(delimiter)
+            for i in range(len(split_nodes)):
+                if i % 2 == 0:
+                    if split_nodes[i]:
+                        new_nodes.append(TextNode(split_nodes[i], TextType.TEXT))
+                else:
+                    new_nodes.append(TextNode(split_nodes[i], text_type))
+        else:
+            new_nodes.append(node)
+    return new_nodes
