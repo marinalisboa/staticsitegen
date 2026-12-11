@@ -28,3 +28,49 @@ def extract_markdown_images(text: str) -> list[tuple[str]]:
 
 def extract_markdown_links(text: str) -> list[tuple[str]]:
     return re.findall(r"(?<!!)\[([^\[\]]*)\]\(([^\(\)]*)\)", text)
+
+def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
+    new_nodes = []
+    for node in old_nodes:
+        if node.text_type == TextType.TEXT:
+            matches = extract_markdown_images(node.text)
+            if matches:
+                node_text_to_split = node.text
+                for (alt, link) in matches:
+                    delimiter: str = "![" + alt + "](" + link + ")"
+                    split_nodes = node_text_to_split.split(delimiter, maxsplit=1)
+                    if split_nodes[0]:
+                        new_nodes.append(TextNode(split_nodes[0], TextType.TEXT))
+                    new_nodes.append(TextNode(alt, TextType.IMAGE, link))
+                    node_text_to_split = split_nodes[1]
+                if node_text_to_split:
+                    new_nodes.append(TextNode(node_text_to_split, TextType.TEXT))
+            else:
+                new_nodes.append(node)
+        else:
+            new_nodes.append(node)
+    return new_nodes
+
+def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
+    new_nodes = []
+    for node in old_nodes:
+        if node.text_type == TextType.TEXT:
+            matches = extract_markdown_links(node.text)
+            if matches:
+                node_text_to_split = node.text
+                for (anchor, link) in matches:
+                    delimiter: str = "[" + anchor + "](" + link + ")"
+                    split_nodes = node_text_to_split.split(delimiter, maxsplit=1)
+                    if split_nodes[0]:
+                        new_nodes.append(TextNode(split_nodes[0], TextType.TEXT))
+                    new_nodes.append(TextNode(anchor, TextType.LINK, link))
+                    node_text_to_split = split_nodes[1]
+                if node_text_to_split:
+                    new_nodes.append(TextNode(node_text_to_split, TextType.TEXT))
+            else:
+                new_nodes.append(node)
+        else:
+            new_nodes.append(node)
+    return new_nodes
+
+
