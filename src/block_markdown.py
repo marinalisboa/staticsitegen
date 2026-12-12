@@ -1,3 +1,12 @@
+from enum import Enum
+
+class BlockType(Enum):
+    PARAGRAPH = "paragraph""
+    HEADING = "heading"
+    CODE = "code"
+    QUOTE = "quote"
+    U_LIST = "unordered_list"
+    O_LIST = "ordered_list"
 
 def markdown_to_blocks(markdown: str) -> list[str]:
     blocks = markdown.split("\n\n")
