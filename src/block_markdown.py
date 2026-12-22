@@ -101,4 +101,3 @@ def markdown_to_html_node(markdown: str) -> ParentNode:
                 raise Exception("unknown block type")
 
     return ParentNode("div", html_nodes)
-        
