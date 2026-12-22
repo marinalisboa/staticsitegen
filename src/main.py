@@ -1,6 +1,52 @@
+import os
+import shutil
 from textnode import TextType, TextNode
+
+def delete_public_dir_safety_check(destination_directory: str) -> None:
+    this_file = os.path.abspath(__file__)
+    this_dir = os.path.dirname(this_file)
+    if os.path.basename(this_dir) != "src":
+        raise ValueError(f"Unexpected location of main.py: {this_dir}; Expecting 'src/main.py'. Refusing to delete {destination_directory}")
+    project_root = os.path.dirname(this_dir)
+    project_root_name = os.path.basename(project_root)
+
+    abs_destin_dir = os.path.abspath(destination_directory)
+    destination_project_root = os.path.dirname(abs_destin_dir) 
+    if os.path.basename(destination_project_root) != project_root_name or os.path.basename(abs_destin_dir) != "public":
+        raise ValueError(f"Refusing to delete unexpected path: {abs_destin_dir}")
+
+def copy_directory_content(source_directory: str, destination_directory: str) -> None:
+    if not os.path.exists(source_directory):
+        raise ValueError("source directory path does not exist")
+    if not os.path.isdir(source_directory):
+        raise ValueError("the source path must be a directory")
+
+    if os.path.exists(destination_directory):
+        if not os.path.isdir(destination_directory):
+            raise ValueError("the destination path must be a directory")
+        delete_public_dir_safety_check(destination_directory)
+        print(f"Deleting directory tree {destination_directory}")
+        shutil.rmtree(destination_directory)
+    print(f"Making directory {destination_directory}")
+    os.mkdir(destination_directory)
+    recursive_copy_directory_content(source_directory, destination_directory)
+
+def recursive_copy_directory_content(source_path: str, destination_path: str) -> None:
+    source_content_list = os.listdir(source_path)
+    for item in source_content_list:
+        item_path = os.path.join(source_path, item)
+        if os.path.isfile(item_path):
+            print(f"Copying file {item_path}")
+            shutil.copy(item_path, destination_path)
+        if os.path.isdir(item_path):
+            dir_path = os.path.join(destination_path, item)
+            print(f"Making directory {dir_path}")
+            os.mkdir(dir_path)
+            recursive_copy_directory_content(item_path, dir_path)
+
 
 def main():
     print(TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev"))
+    copy_directory_content("./static", "./public")
 
 main()
