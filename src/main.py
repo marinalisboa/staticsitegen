@@ -44,6 +44,18 @@ def recursive_copy_directory_content(source_path: str, destination_path: str) ->
             os.mkdir(dir_path)
             recursive_copy_directory_content(item_path, dir_path)
 
+def extract_title(markdown : str):
+    print(f"Original: {markdown}")
+    stripped_markdown = markdown.strip()
+    print(f"Stripped MD: {stripped_markdown}")
+    first_line = stripped_markdown.split("\n", maxsplit=1)[0]
+    print(f"First line: {first_line}")
+    stripped_first_line = first_line.strip()
+    print(f"Ready: {stripped_first_line}")
+    if stripped_first_line.startswith("# "):
+        return stripped_first_line.split("# ", maxsplit=1)[1]
+    else:
+        raise ValueError("markdown file should start with an h1 header")
 
 def main():
     print(TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev"))
