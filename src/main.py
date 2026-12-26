@@ -44,7 +44,7 @@ def recursive_copy_directory_content(source_path: str, destination_path: str) ->
             os.mkdir(dir_path)
             recursive_copy_directory_content(item_path, dir_path)
 
-def extract_title(markdown : str) -> None:
+def extract_title(markdown : str) -> str:
     stripped_markdown = markdown.strip()
     first_line = stripped_markdown.split("\n", maxsplit=1)[0]
     stripped_first_line = first_line.strip()
