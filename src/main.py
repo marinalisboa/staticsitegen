@@ -1,6 +1,7 @@
 import os
 import shutil
 from textnode import TextType, TextNode
+from block_markdown import markdown_to_html_node
 
 def delete_public_dir_safety_check(destination_directory: str) -> None:
     this_file = os.path.abspath(__file__)
@@ -53,8 +54,26 @@ def extract_title(markdown : str) -> str:
     else:
         raise ValueError("markdown file should start with an h1 header")
 
+def generate_page(from_path: str, template_path: str, dest_path: str) -> None:
+    print(f"Generating page from {from_path} to {dest_path} using {template_path}")
+    with open(from_path, encoding="utf-8") as f:
+        md_contents = f.read()
+    with open(template_path, encoding="utf-8") as f:
+        template = f.read()
+    html_node = markdown_to_html_node(md_contents)
+    html_string = html_node.to_html()
+    title = extract_title(md_contents)
+    template_with_title = template.replace("{{ Title }}", title)
+    full_html = template_with_title.replace("{{ Content }}", html_string)
+    os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+    with open(dest_path, "w", encoding="utf-8") as f:
+        f.write(full_html)
+
+
 def main():
     print(TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev"))
     copy_directory_content("./static", "./public")
+    generate_page("content/index.md", "template.html", "public/index.html")
+
 
 main()
